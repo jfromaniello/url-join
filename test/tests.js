@@ -210,6 +210,12 @@ test('joins absolute file protocol URLs', () => {
   );
 });
 
+test('preserves absolute paths with a case-insensitive file scheme', () => {
+  assert.equal(urlJoin('FILE:///tmp', 'report.txt'), 'FILE:///tmp/report.txt');
+  assert.equal(urlJoin('FiLe:', '///tmp', 'report.txt'), 'FiLe:///tmp/report.txt');
+  assert.equal(urlJoin('FILE://server', 'share'), 'FILE://server/share');
+});
+
 test('joins multiple query params', () => {
   assert.equal(
     urlJoin('http:', 'www.google.com///', 'foo/bar', '?test=123', '?key=456'),
